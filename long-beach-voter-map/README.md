@@ -19,3 +19,8 @@ separate views rather than one overwriting the other.
 Data: [Statewide Database](https://statewidedatabase.org/election.html) (UC
 Berkeley), Los Angeles County (037), by 2020 census block, aggregated to block
 group. Built with `generate_map_v5.py`.
+
+To rebuild the page, download the builder sources (script plus input data, 15 MB
+zip) from the
+[long-beach-voter-map-sources-v5 release](https://github.com/jasonjames81/bkjsun_public_projects/releases/tag/long-beach-voter-map-sources-v5)
+and run `python3 generate_map_v5.py index.html`.
