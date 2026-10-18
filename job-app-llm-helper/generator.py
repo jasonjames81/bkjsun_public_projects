@@ -487,7 +487,7 @@ EXAMPLE BAD QUESTIONS:
 - "Do you have experience with this?" (too general, yes/no)
 - "What are your strengths?" (too generic, not job-specific)
 
-Respond with ONLY a JSON array of 4-5 question strings, no other text:
+Respond with ONLY a JSON array of 3-5 question strings, no other text:
 ["Question 1", "Question 2", "Question 3", "Question 4", "Question 5"]
 """
 
