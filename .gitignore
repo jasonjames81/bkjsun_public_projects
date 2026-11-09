@@ -28,3 +28,6 @@ contact.json
 
 # Internal troubleshooting tracking doc — a polished version ships with the public release
 job-app-llm-helper/TROUBLESHOOTING.md
+
+# Claude Code per-machine permission rules can hold inline secrets from "don't ask again" approvals
+**/.claude/settings.local.json
