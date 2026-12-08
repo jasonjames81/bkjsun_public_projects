@@ -57,6 +57,7 @@
         .popup-table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 11px; }
         .popup-table th, .popup-table td { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
         .popup-table th { background-color: #f2f2f2; }
+        .popup-table tr.other-row td { font-style: italic; color: #555; }
         .popup-header { margin-bottom: 8px; }
         .popup-header h3 { margin: 0; font-size: 14px; color: #333; }
         .popup-header div { font-size: 11px; color: #666; }
@@ -106,10 +107,7 @@
 <body class="legends-hidden">
 
 <div id="controls">
-    <div class="btn-group" id="election-toggle">
-        <button id="btn-e-g24" class="active" onclick="switchElection('g24')">2024 General</button>
-        <button id="btn-e-p26" onclick="switchElection('p26')">2026 Primary</button>
-    </div>
+    <div class="btn-group" id="election-toggle"></div>
     <div class="btn-group" id="view-toggle">
         <button id="btn-v-reg" class="active" onclick="switchView('registration')">Registration</button>
         <button id="btn-v-turn" onclick="switchView('turnout')">Turnout</button>
@@ -123,10 +121,21 @@
     var OVERALL = {"g24":{"label":"2024 General","reg":{"total":271988,"parties":{"dem":{"count":143150,"pct":52.6},"rep":{"count":47988,"pct":17.6},"aip":{"count":10246,"pct":3.8},"paf":{"count":2601,"pct":1.0},"msc":{"count":4236,"pct":1.6},"lib":{"count":2755,"pct":1.0},"nlp":{"count":69,"pct":0.0},"grn":{"count":1653,"pct":0.6},"ref":{"count":31,"pct":0.0},"dcl":{"count":59259,"pct":21.8}},"turnout":63.5},"voted":{"total":172611,"parties":{"dem":{"count":97651,"pct":56.6},"rep":{"count":33651,"pct":19.5},"aip":{"count":6130,"pct":3.6},"paf":{"count":936,"pct":0.5},"msc":{"count":1853,"pct":1.1},"lib":{"count":1587,"pct":0.9},"nlp":{"count":22,"pct":0.0},"grn":{"count":991,"pct":0.6},"ref":{"count":15,"pct":0.0},"dcl":{"count":29775,"pct":17.2}},"turnout":63.5}},"p26":{"label":"2026 Primary","reg":{"total":279984,"parties":{"dem":{"count":145881,"pct":52.1},"rep":{"count":48742,"pct":17.4},"aip":{"count":11644,"pct":4.2},"paf":{"count":2916,"pct":1.0},"msc":{"count":3642,"pct":1.3},"lib":{"count":2754,"pct":1.0},"nlp":{"count":56,"pct":0.0},"grn":{"count":1790,"pct":0.6},"ref":{"count":26,"pct":0.0},"dcl":{"count":62533,"pct":22.3}},"turnout":37.8},"voted":{"total":105934,"parties":{"dem":{"count":63132,"pct":59.6},"rep":{"count":20551,"pct":19.4},"aip":{"count":3925,"pct":3.7},"paf":{"count":519,"pct":0.5},"msc":{"count":771,"pct":0.7},"lib":{"count":786,"pct":0.7},"nlp":{"count":11,"pct":0.0},"grn":{"count":595,"pct":0.6},"ref":{"count":8,"pct":0.0},"dcl":{"count":15636,"pct":14.8}},"turnout":37.8}}};
     var PARTY_LABELS = {"dem":"Democratic","rep":"Republican","aip":"American Independent","paf":"Peace and Freedom","msc":"Miscellaneous","lib":"Libertarian","nlp":"Natural Law","grn":"Green","ref":"Reform","dcl":"No Party Preference"};
     var PARTY_ORDER = ["dem", "rep", "aip", "paf", "msc", "lib", "nlp", "grn", "ref", "dcl"];
-    var BUILT = "2026-09-10";
+    var ELECTION_ORDER = ["g24", "p26"];
+    var BUILT = "2026-12-08";
 
     var currentView = 'registration';
-    var currentElection = 'g24';
+    var currentElection = ELECTION_ORDER[0];
+
+    var electionToggle = document.getElementById('election-toggle');
+    ELECTION_ORDER.forEach(function(k, i) {
+        var btn = document.createElement('button');
+        btn.id = 'btn-e-' + k;
+        btn.innerText = OVERALL[k].label;
+        btn.onclick = function() { switchElection(k); };
+        if (i === 0) { btn.className = 'active'; }
+        electionToggle.appendChild(btn);
+    });
 
     var map = L.map('map').setView([33.7701, -118.1937], 12);
 
@@ -148,8 +157,10 @@
 
     function switchElection(e) {
         currentElection = e;
-        document.getElementById('btn-e-g24').className = e === 'g24' ? 'active' : '';
-        document.getElementById('btn-e-p26').className = e === 'p26' ? 'active' : '';
+        ELECTION_ORDER.forEach(function(k) {
+            var btn = document.getElementById('btn-e-' + k);
+            if (btn) { btn.className = (k === e) ? 'active' : ''; }
+        });
         refresh();
     }
 
@@ -199,47 +210,87 @@
         return { fillColor: getColor(margin), weight: 1, opacity: 1, color: 'white', fillOpacity: 0.7 };
     }
 
+    // Expanding "Other" grows the popup upward; pan the map down so its top stays below the controls.
+    function keepPopupInView(el) {
+        var pop = el.closest('.leaflet-popup');
+        if (!pop) return;
+        var top = pop.getBoundingClientRect().top - document.getElementById('map').getBoundingClientRect().top;
+        var margin = 60;
+        if (top < margin) map.panBy([0, top - margin], { animate: true });
+    }
+
     function partyTable(stats, countHeader) {
         var rows = PARTY_ORDER
-            .filter(function(k) { return stats[k]; })
+            .filter(function(k) { return stats[k] && stats[k].count > 0; })
             .map(function(k) { return { k: k, count: stats[k].count, p: stats[k].pct }; });
         rows.sort(function(a, b) { return b.count - a.count; });
+        var grandTotal = 0;
+        Object.keys(stats).forEach(function(k) { if (stats[k] && stats[k].count) grandTotal += stats[k].count; });
+        var top = rows.slice(0, 3);
+        var rest = rows.slice(3);
         var html = "<table class='popup-table'>" +
             "<tr><th>Code</th><th>Party</th><th>" + countHeader + "</th><th>%</th></tr>";
-        rows.forEach(function(r) {
+        top.forEach(function(r) {
             html += "<tr><td>" + r.k.toUpperCase() + "</td><td>" + PARTY_LABELS[r.k] +
                     "</td><td>" + r.count.toLocaleString() + "</td><td>" + r.p + "%</td></tr>";
         });
+        if (rest.length > 0) {
+            var otherCount = rest.reduce(function(s, r) { return s + r.count; }, 0);
+            var otherPct = grandTotal ? (Math.round(otherCount / grandTotal * 1000) / 10) : 0;
+            html += "<tr class='other-row' style='cursor:pointer' title='Show all parties' onclick=\"var tb=this.closest('table').querySelector('.other-rows'); if (tb.style.display === 'none') { tb.style.display = ''; this.querySelector('td').innerHTML = '&#9662;'; } else { tb.style.display = 'none'; this.querySelector('td').innerHTML = '&#9656;'; } keepPopupInView(this);\">" +
+                "<td>&#9656;</td><td>Other (" + rest.length + ")</td><td>" + otherCount.toLocaleString() + "</td><td>" + otherPct + "%</td></tr>";
+            html += "<tbody class='other-rows' style='display:none'>";
+            rest.forEach(function(r) {
+                html += "<tr><td>" + r.k.toUpperCase() + "</td><td>" + PARTY_LABELS[r.k] +
+                        "</td><td>" + r.count.toLocaleString() + "</td><td>" + r.p + "%</td></tr>";
+            });
+            html += "</tbody>";
+        }
         return html + "</table>";
     }
 
-    function onEachFeature(feature, layer) {
-        var props = feature.properties;
+    function popupHtml(props) {
         var tract = props.TRACTCE;
         var formattedTract = tract.slice(0, 4) + "." + tract.slice(4);
 
         var html = "<div class='popup-header'>" +
             "<h3>Tract " + formattedTract + ", Block Group " + props.BLKGRPCE + "</h3>" +
             "<div>GEOID: " + props.GEOID + "</div>" +
-            "<div class='elec'>" + OVERALL[currentElection].label + "</div>" +
+            "<div class='elec'>" + OVERALL[currentElection].label +
+            " &middot; " + (currentView === 'registration' ? 'Registration' : 'Turnout') +
+            "</div>" +
             "</div>";
 
         var d = props[currentElection];
-        if (d && d.reg && d.reg_total > 0) {
+        if (!d) {
+            html += "<i>No data for this election.</i>";
+            return html;
+        }
+        if (currentView === 'registration') {
+            if (!(d.reg && d.reg_total > 0)) {
+                html += "<i>No data for this election.</i>";
+                return html;
+            }
             html += "<b>Registered:</b> " + d.reg_total.toLocaleString() + "<br/>";
             html += partyTable(d.reg, "Reg.");
-        }
-        if (d && d.voted && d.voted_total > 0) {
+        } else {
+            if (!(d.voted && d.voted_total > 0)) {
+                html += "<i>No data for this election.</i>";
+                return html;
+            }
             html += "<br/><b>Voted:</b> " + d.voted_total.toLocaleString() + "<br/>";
             html += partyTable(d.voted, "Voted");
         }
-        if (d && d.turnout !== null && d.turnout !== undefined) {
+        if (d.turnout !== null && d.turnout !== undefined) {
             html += "<br/><b>Turnout Rate:</b> " + d.turnout + "%";
         } else if (d && d.reg_total > 0) {
             html += "<br/><b>Turnout Rate:</b> No voter data";
         }
+        return html;
+    }
 
-        layer.bindPopup(html, { maxWidth: 400 });
+    function onEachFeature(feature, layer) {
+        layer.bindPopup(function() { return popupHtml(feature.properties); }, { maxWidth: 400 });
         layer.on({
             mouseover: function(e) {
                 var l = e.target;
