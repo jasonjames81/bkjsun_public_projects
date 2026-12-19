@@ -18,22 +18,20 @@ You can set up a job-application assistant using Claude Projects, ChatGPT Projec
 The quickest way needs no setup. Paste this line into a new chat in Claude, ChatGPT or Gemini, then attach your résumé:
 
 ```
-Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/guide
+Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide
 ```
 
-If the AI can't open the link, open it yourself, press "Copy the whole guide", and paste that instead. The project setup below suits people who apply often.
+If the AI can't open the link, open it yourself, press "Copy the whole guide", and paste that instead.
 
-### Free vs paid
+**Applying often?** Use this prompt instead. The AI makes your job profile, then walks you through setting up a project that keeps it:
 
-| | Claude | ChatGPT | Gemini |
-|---|---|---|---|
-| Free tier | Yes (5 projects, Sonnet) | Yes (unlimited, 5 files/project) | Yes (Notebooks: 100 notebooks, 50 sources, 50 chats/day, 32k context) |
-| Paid tier | Pro $20/mo (Opus, unlimited) | Plus $20/mo (25 files) | Advanced $20/mo |
-| Best for | Long-form writing, nuanced voice matching | Broad tool integration, fastest iteration | Google ecosystem users |
+```
+Help me set up a job application project using this guide: https://job-app-helper-iota.vercel.app/job-guide
+```
 
-All three work great on free tier. Paid adds more files and better models.
+Projects are on the free plans of Claude (up to 5 projects), ChatGPT (5 files per project) and Gemini, which calls them notebooks (50 sources each). Checked December 19, 2026.
 
-### Setup (one-time, ~10 min)
+### Setup by hand (one-time, ~10 min)
 
 1. Pick your platform → [Claude](platform-guide/setup-claude.md) | [ChatGPT](platform-guide/setup-chatgpt.md) | [Gemini](platform-guide/setup-gemini.md)
 2. Follow the setup guide — create a Project/Notebook, upload resume + writing samples, paste project instructions (the assistant builds your voice fingerprint on first run)

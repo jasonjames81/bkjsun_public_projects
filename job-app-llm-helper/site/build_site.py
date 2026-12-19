@@ -1,4 +1,4 @@
-"""Render site/index.html, site/guide.html, and the per-platform instruction files
+"""Render site/index.html, site/job-guide.html, and the per-platform instruction files
 from canonical sources.
 
 The project instructions are split into a shared, platform-neutral core
@@ -6,15 +6,16 @@ The project instructions are split into a shared, platform-neutral core
 (``platform-guide/platform-delta-{claude,chatgpt,gemini}.md``). This script assembles
 core + delta into:
 
-  1. Three copy-blocks injected into ``site/index.html`` (one per platform tab).
-  2. The one-chat guide block injected into ``site/guide.html``.
-  3. Three committed files ``platform-guide/project-instructions-{platform}.md`` — what
+  1. Three committed files ``platform-guide/project-instructions-{platform}.md`` — what
      the setup guides link to and what ships in the downloadable zip.
+
+It also puts the one-chat guide (``platform-guide/one-chat-guide.md``) and the lines people
+paste into ``site/index.html`` and ``site/job-guide.html``.
 
 Stdlib only. Run after editing the core, any delta, a message template, or the
 guide page template:
     python site/build_site.py
-The rendered index.html, guide.html, and the assembled per-platform files are
+The rendered index.html, job-guide.html, and the assembled per-platform files are
 committed; do not hand-edit them (or the INJECT regions). Edit the core / delta /
 template sources instead.
 """
@@ -30,17 +31,13 @@ from urllib.parse import quote
 PLATFORMS = [
     ("claude", "Claude", "your project's **Project Instructions**"),
     ("chatgpt", "ChatGPT", "your project's **Project Instructions**"),
-    ("gemini", "Gemini", "the notebook's **⋮ menu → Notebook settings → Instructions**"),
-]
-
-# Message templates: (source filename, marker name).
-MESSAGE_BLOCKS = [
-    ("kickoff-template.md", "kickoff"),
-    ("interview-prep-template.md", "interview-prep"),
+    ("gemini", "Gemini", "the notebook's **Notebook settings** (menu → All notebooks → More)"),
 ]
 
 SITE_URL = "https://job-app-helper-iota.vercel.app"
-PASTE_LINE = f"Help me apply for a job using this guide: {SITE_URL}/guide"
+GUIDE_URL = f"{SITE_URL}/job-guide"
+PASTE_LINE = f"Help me apply for a job using this guide: {GUIDE_URL}"
+PROJECT_LINE = f"Help me set up a job application project using this guide: {GUIDE_URL}"
 
 # Chats that fill in a message from the address. Gemini has no such address.
 _OPEN_WITH = {"claude": "https://claude.ai/new?q=", "chatgpt": "https://chatgpt.com/?q="}
@@ -58,15 +55,6 @@ def extract_below_divider(md: str) -> str:
         if line.strip() == "---":
             return "\n".join(lines[i + 1 :]).strip()
     raise ValueError("no '---' divider found")
-
-
-def extract_message_body(md: str) -> str:
-    """Return the text between the first and second lines that are exactly '---'."""
-    lines = md.splitlines()
-    idx = [i for i, line in enumerate(lines) if line.strip() == "---"]
-    if len(idx) < 2:
-        raise ValueError("expected two '---' fences")
-    return "\n".join(lines[idx[0] + 1 : idx[1]]).strip()
 
 
 def assemble_instructions(guide_dir: Path, platform_key: str) -> str:
@@ -125,17 +113,12 @@ def guide_changes(guide_dir: Path) -> list[tuple[str, str]]:
 
 
 def build(project_dir: Path) -> str:
-    """Read index.html + all sources, return rendered HTML with every block injected."""
+    """Return index.html with the guide, the lines, the buttons and the change list injected."""
     html = (project_dir / "site" / "index.html").read_text(encoding="utf-8")
     guide_dir = project_dir / "platform-guide"
-    for key, _label, _loc in PLATFORMS:
-        text = assemble_instructions(guide_dir, key)
-        html = inject(html, f"project-instructions-{key}", render_block(text))
-    for filename, name in MESSAGE_BLOCKS:
-        md = (guide_dir / filename).read_text(encoding="utf-8")
-        html = inject(html, name, render_block(extract_message_body(md)))
     html = inject(html, "one-chat-guide", render_block(one_chat_guide(guide_dir)))
     html = inject(html, "paste-line", render_block(PASTE_LINE))
+    html = inject(html, "project-line", render_block(PROJECT_LINE))
     buttons = "".join(
         f'<a class="btn secondary" href="{open_link(key)}" target="_blank" rel="noopener">'
         f"Open {label}</a>"
@@ -165,8 +148,8 @@ def guide_version(guide_dir: Path) -> str:
 
 
 def build_guide_page(project_dir: Path) -> str:
-    """Read site/guide.html + all sources, return rendered HTML with the guide block injected."""
-    html = (project_dir / "site" / "guide.html").read_text(encoding="utf-8")
+    """Return site/job-guide.html with the guide injected."""
+    html = (project_dir / "site" / "job-guide.html").read_text(encoding="utf-8")
     guide_dir = project_dir / "platform-guide"
     block = render_block(one_chat_guide(guide_dir))
     return inject(html, "one-chat-guide", block)
@@ -176,14 +159,14 @@ def main() -> None:
     project_dir = Path(__file__).resolve().parent.parent
     guide_dir = project_dir / "platform-guide"
     (project_dir / "site" / "index.html").write_text(build(project_dir), encoding="utf-8")
-    (project_dir / "site" / "guide.html").write_text(
+    (project_dir / "site" / "job-guide.html").write_text(
         build_guide_page(project_dir), encoding="utf-8"
     )
     for key, label, loc in PLATFORMS:
         (guide_dir / f"project-instructions-{key}.md").write_text(
             assembled_md(guide_dir, key, label, loc), encoding="utf-8"
         )
-    print("rendered site/index.html, site/guide.html, and per-platform instruction files")
+    print("rendered site/index.html, site/job-guide.html, and per-platform instruction files")
 
 
 if __name__ == "__main__":
