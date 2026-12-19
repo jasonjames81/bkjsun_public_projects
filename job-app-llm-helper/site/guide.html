@@ -200,7 +200,7 @@ END OF GUIDE (version 2026-12-19.2)</pre><!-- /INJECT:one-chat-guide -->
         setTimeout(function () { btn.textContent = label; }, 2600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pre.innerText).then(function () {
+        navigator.clipboard.writeText(pre.textContent).then(function () {
           flash('Copied ✓');
         }).catch(selectFallback);
       } else {

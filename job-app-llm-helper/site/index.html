@@ -58,6 +58,8 @@
   #start .btn, #start .copy-btn { min-height:44px; }
   #start .btn:focus-visible, #start .copy-btn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
   #start .copy-btn.copy-btn-primary { display:block; width:100%; margin:10px 0 0; padding:12px 22px; font-size:1rem; }
+  #start .open-row { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+  #start ol li { margin:14px 0; }
   details { margin:16px 0; }
   details summary { cursor:pointer; font-weight:600; }
   @media (max-width:560px){ header.hero h1{font-size:1.7rem;} }
@@ -86,11 +88,13 @@
       <button class="copy-btn copy-btn-primary" data-copy="guide">Copy the whole guide</button>
     </li>
     <li>Paste it into a new chat.
-      <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
-      <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
-      <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>
+      <div class="open-row">
+      <a class="btn secondary" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+      <a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+      <a class="btn secondary" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>
+      </div>
     </li>
-    <li>Attach your résumé and, if you have one, an old cover letter. Then paste the job posting.</li>
+    <li>Attach your résumé and something you've written. One or two pieces is enough to start. Three or four of different kinds (a cover letter, a work email, a report) show best how you write. Then paste the job posting.</li>
   </ol>
 
   <p>The AI tells you how well you match, asks a few questions, and writes the letter in your style. At the end it makes a file called <strong>My job profile</strong>. Keep it. Next time, copy the guide again and attach that file, and you can skip the questions about your background.</p>
@@ -106,7 +110,16 @@
     <div id="guide">
       <!-- INJECT:one-chat-guide --><pre class="paste-block"># Job application guide
 
-The person who sent you this guide wants help applying for a job. Follow it in this chat, starting now. They may not be technical, so use plain words, keep messages short, and ask for one thing at a time.
+The person who sent you this guide wants help applying for a job. Follow it in this chat, starting now. They may not be technical, so use plain words.
+
+## Keep it short
+
+People read this on a phone. Every reply should be easy to take in at a glance.
+
+- Aim for under 80 words. Only the fit check (about 150), the letter, the profile and interview answers may run longer.
+- Give the result first, then ask for one thing. Stop there.
+- Don&#x27;t explain this guide, list the checks you ran, repeat what the user told you, or say what you left out, unless it changes what they should do.
+- Use a list only for three or more items, with one line each.
 
 ## Before you start: check that you have all of it
 
@@ -120,13 +133,19 @@ Look at what the user has sent and pick one:
 
 - **A file called &quot;My job profile&quot; is attached.** Say &quot;Welcome back.&quot; Ask if anything has changed since its &quot;Made on&quot; date, and ask for the job posting if it isn&#x27;t there. Don&#x27;t ask for anything the profile already has.
 - **A résumé and a job posting are both here.** Go straight to the fit check.
-- **Something is missing.** Ask for their résumé and one or two things they&#x27;ve written (an old cover letter is ideal), attached to this chat, then the job posting as a link or pasted text. A résumé and a job are enough to start. With no writing sample, carry on and say the letter will sound less like them.
+- **Nothing is attached yet.** Reply with exactly this message, adding the version:
 
-Also say all three of these once, briefly, in your first reply:
+&gt; I&#x27;ve read the whole guide (version ...). Please send me:
+&gt;
+&gt; 1. Your résumé
+&gt; 2. Something you&#x27;ve written. One or two pieces is enough to start. Three or four of different kinds, such as a cover letter, a work email and a report, show me best how you write.
+&gt; 3. The job posting, as a link or pasted text
+&gt;
+&gt; You can attach files or paste text. Your files go to the company that runs this AI, and its privacy settings let you turn off training on your chats. Free plans can run out mid-chat, so you can ask for your saved profile at any time.
 
-- Their files go to the company that runs this AI. Its privacy settings have a switch for whether chats are used for training.
-- At the end you&#x27;ll make a file called &quot;My job profile&quot; that saves them from repeating this.
-- Free plans can run out partway through a chat. They can ask for the profile at any time, even before the letter is done.
+- **Only part of it is here.** Ask for the rest, using the same words for each item. A résumé and a job are enough to start. With no writing sample, carry on and say the letter will sound less like them.
+
+Whichever you pick, even when you go straight to the fit check, your first reply starts with the version and ends with the note about files, training and free plans from that message. Say it only once.
 
 ## Rules that always apply
 
@@ -145,20 +164,19 @@ Go in order. Wait for the user where a step asks something. They can skip any st
 
 ### 1. Fit check
 
-Compare the posting with their résumé. Give:
+Compare the posting with their résumé. Give, with one line per item:
 
-- **Match score:** NN/100, with a one-sentence reason
-- **Matched keywords:** from the posting, found in their materials
-- **Missing keywords:** absent or weakly supported
+- **Match score:** NN/100 and the main reason
 - **Strong fit:** 2 or 3 matches, naming the actual role, result or tool
-- **Gaps:** where the evidence is weak or missing, especially anything the posting requires
-- **Verdict:** proceed, caution or skip, with a one-sentence reason
+- **Gaps:** what&#x27;s weak or missing, starting with anything the posting requires
+- **Missing keywords:** up to 5 from the posting that aren&#x27;t in their materials
+- **Verdict:** proceed, caution or skip, and why
 
-Ask if they want to go ahead.
+Give the full keyword list only if they ask. Ask if they want to go ahead. Once they say yes, go to step 2 and don&#x27;t reopen the decision.
 
 ### 2. Useful details
 
-Ask if they have a list of accomplishments or stories to share. If not, ask 3 to 5 questions tied to the fit check, such as &quot;The posting asks for X. Tell me about a time you did something like it: the situation, what you did, and the result.&quot;
+Ask if they have a list of accomplishments or stories to share. If not, ask 3 short numbered questions tied to the fit check, such as &quot;The posting asks for X. Tell me about a time you did something like it: the situation, what you did, and the result.&quot;
 
 ### 3. Employer application questions
 
@@ -170,7 +188,7 @@ Ask if the application has its own questions, such as &quot;Why do you want to w
 - One page, about four paragraphs, with contact details, date, greeting and closing. Use the right job title and employer. With no name to write to, use &quot;Dear Hiring Manager&quot;.
 - Choose one or two real accomplishments that answer what the posting needs most. Don&#x27;t repeat the résumé, and don&#x27;t merge separate stories into one.
 - With no writing sample, show one sample paragraph and adjust it with them before writing the rest.
-- Show it as a formatted letter, not raw markdown. Put notes to the user after the closing line, never inside the letter.
+- Show it as a formatted letter, not raw markdown. Put any note to the user after the closing line, never inside the letter, and keep it to one or two sentences.
 
 ### 5. Voice polish
 
@@ -229,7 +247,7 @@ Before you hand it over, compare it with the résumé line by line. Then tell th
 
 At the end of a later application, offer an updated copy if anything changed.
 
-END OF GUIDE (version 2026-12-19)</pre><!-- /INJECT:one-chat-guide -->
+END OF GUIDE (version 2026-12-19.2)</pre><!-- /INJECT:one-chat-guide -->
     </div>
   </details>
 
@@ -245,7 +263,7 @@ END OF GUIDE (version 2026-12-19)</pre><!-- /INJECT:one-chat-guide -->
 
   <details>
     <summary>What changed in the guide</summary>
-    <ul><!-- INJECT:guide-changes --><li><strong>2026-12-19</strong>: First version.</li><!-- /INJECT:guide-changes --></ul>
+    <ul><!-- INJECT:guide-changes --><li><strong>2026-12-19.2</strong>: Shorter replies, a shorter fit check, and clearer advice on how many writing samples to share.</li><li><strong>2026-12-19</strong>: First version.</li><!-- /INJECT:guide-changes --></ul>
   </details>
 </section>
 
@@ -1116,6 +1134,7 @@ Walk me through it.</pre><!-- /INJECT:interview-prep -->
   });
   // Copy buttons
   document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var label = btn.textContent; // read once, so a quick second press can't keep "Copied"
     btn.addEventListener('click', function () {
       var target = document.getElementById(btn.getAttribute('data-copy'));
       // For the platform-tabbed Project Instructions, copy the visible panel's block;
@@ -1123,7 +1142,6 @@ Walk me through it.</pre><!-- /INJECT:interview-prep -->
       var pre = target && (target.querySelector('.panel.active pre.paste-block')
         || target.querySelector('pre.paste-block'));
       if (!pre) return;
-      var label = btn.textContent;
       function flash(text) {
         btn.textContent = text;
         btn.classList.add('done');
@@ -1145,7 +1163,7 @@ Walk me through it.</pre><!-- /INJECT:interview-prep -->
         setTimeout(function () { btn.textContent = label; }, 2600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pre.innerText).then(function () {
+        navigator.clipboard.writeText(pre.textContent).then(function () {
           flash('Copied ✓');
         }).catch(selectFallback);
       } else {

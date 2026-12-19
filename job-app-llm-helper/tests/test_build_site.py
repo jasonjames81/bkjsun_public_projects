@@ -110,7 +110,7 @@ def test_front_page_has_the_whole_guide_and_the_line():
 
 def test_front_page_shows_what_changed():
     changes = bs.guide_changes(SITE.parent / "platform-guide")
-    assert changes[0][0] == bs.one_chat_guide(SITE.parent / "platform-guide")[-11:-1]
+    assert changes[0][0] == bs.guide_version(SITE.parent / "platform-guide")
     page = bs.build(SITE.parent)
     for date, text in changes:
         assert f"<li><strong>{date}</strong>: {text}</li>" in page
@@ -125,3 +125,11 @@ def test_start_comes_first_and_projects_later():
 def test_readme_starts_with_the_guide_page():
     readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
     assert readme.index(f"{bs.SITE_URL}/guide") < readme.index("Setup (one-time")
+
+
+def test_copy_buttons_read_text_that_is_hidden():
+    """innerText is empty inside a closed <details>, so the main button would copy nothing."""
+    for name in ("index.html", "guide.html"):
+        page = (SITE / name).read_text(encoding="utf-8")
+        assert "writeText(pre.textContent)" in page
+        assert "pre.innerText" not in page

@@ -106,10 +106,10 @@ def inject(html: str, name: str, block_html: str) -> str:
 
 
 def guide_changes(guide_dir: Path) -> list[tuple[str, str]]:
-    """Parse `- YYYY-MM-DD: text` lines of one-chat-changes.md, in file order."""
+    """Parse `- VERSION: text` lines of one-chat-changes.md, in file order."""
     changes: list[tuple[str, str]] = []
     for line in (guide_dir / "one-chat-changes.md").read_text(encoding="utf-8").splitlines():
-        match = re.match(r"^- (\d{4}-\d{2}-\d{2}): (.*)$", line)
+        match = re.match(r"^- (\d{4}-\d{2}-\d{2}(?:\.\d+)?): (.*)$", line)
         if match:
             changes.append((match.group(1), match.group(2)))
     return changes
