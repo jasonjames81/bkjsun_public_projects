@@ -4,6 +4,7 @@
 > assembles it with each `platform-delta-*.md` into the per-platform files you actually paste
 > (`project-instructions-claude.md`, `-chatgpt.md`, `-gemini.md`). Edit the workflow here once;
 > edit only the platform-specific mechanics in the delta files.
+> Workflow changes here also belong in `one-chat-guide.md`, the one-line version of this guide.
 
 ---
 
