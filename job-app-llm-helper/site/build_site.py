@@ -105,6 +105,16 @@ def inject(html: str, name: str, block_html: str) -> str:
     return pattern.sub(lambda m: m.group(1) + block_html + m.group(2), html, count=1)
 
 
+def guide_changes(guide_dir: Path) -> list[tuple[str, str]]:
+    """Parse `- YYYY-MM-DD: text` lines of one-chat-changes.md, in file order."""
+    changes: list[tuple[str, str]] = []
+    for line in (guide_dir / "one-chat-changes.md").read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^- (\d{4}-\d{2}-\d{2}): (.*)$", line)
+        if match:
+            changes.append((match.group(1), match.group(2)))
+    return changes
+
+
 def build(project_dir: Path) -> str:
     """Read index.html + all sources, return rendered HTML with every block injected."""
     html = (project_dir / "site" / "index.html").read_text(encoding="utf-8")
@@ -115,6 +125,13 @@ def build(project_dir: Path) -> str:
     for filename, name in MESSAGE_BLOCKS:
         md = (guide_dir / filename).read_text(encoding="utf-8")
         html = inject(html, name, render_block(extract_message_body(md)))
+    html = inject(html, "one-chat-guide", render_block(one_chat_guide(guide_dir)))
+    html = inject(html, "paste-line", render_block(PASTE_LINE))
+    items = "".join(
+        f'<li><strong>{html_mod.escape(date)}</strong>: {html_mod.escape(text)}</li>'
+        for date, text in guide_changes(guide_dir)
+    )
+    html = inject(html, "guide-changes", items)
     return html
 
 
