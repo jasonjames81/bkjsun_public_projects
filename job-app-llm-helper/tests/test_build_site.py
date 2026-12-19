@@ -1,6 +1,9 @@
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 sys.path.insert(0, str(SITE))
@@ -92,6 +95,55 @@ def test_guide_is_the_last_thing_on_the_page():
 
 def test_guide_page_does_not_give_away_the_version_or_block_readers():
     page = (SITE / "guide.html").read_text(encoding="utf-8")
-    version = bs.one_chat_guide(SITE.parent / "platform-guide")[-11:-1]
+    version = bs.guide_version(SITE.parent / "platform-guide")
     assert page.count(version) == 1
     assert "noindex" not in page
+
+
+def test_every_reader_is_allowed():
+    """Some AI tools look for robots.txt before opening a page, so say yes in plain text."""
+    assert (SITE / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nAllow: /\n"
+
+
+def test_front_page_has_the_whole_guide_and_the_line():
+    page = bs.build(SITE.parent)
+    assert bs.render_block(bs.one_chat_guide(SITE.parent / "platform-guide")) in page
+    assert bs.render_block(bs.PASTE_LINE) in page
+
+
+def test_front_page_shows_what_changed():
+    changes = bs.guide_changes(SITE.parent / "platform-guide")
+    assert changes[0][0] == bs.guide_version(SITE.parent / "platform-guide")
+    page = bs.build(SITE.parent)
+    for date, text in changes:
+        assert f"<li><strong>{date}</strong>: {text}</li>" in page
+
+
+def test_start_comes_first_and_projects_later():
+    page = bs.build(SITE.parent)
+    order = ['id="start"', 'id="browser"', "Apply often? Keep everything in a project", 'id="download"']
+    assert [page.index(x) for x in order] == sorted(page.index(x) for x in order)
+
+
+def test_readme_starts_with_the_line():
+    readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
+    assert readme.index(bs.PASTE_LINE) < readme.index("Setup (one-time")
+
+
+@pytest.mark.parametrize("key", ["claude", "chatgpt"])
+def test_open_link_carries_only_the_line(key):
+    assert parse_qs(urlsplit(bs.open_link(key)).query) == {"q": [bs.PASTE_LINE]}
+
+
+def test_line_is_shown_before_any_button_that_sends_it():
+    page = bs.build(SITE.parent)
+    for key in ("claude", "chatgpt"):
+        assert page.index(bs.render_block(bs.PASTE_LINE)) < page.index(f'href="{bs.open_link(key)}"')
+
+
+def test_copy_buttons_read_text_that_is_hidden():
+    """innerText is empty inside a closed <details>, so the main button would copy nothing."""
+    for name in ("index.html", "guide.html"):
+        page = (SITE / name).read_text(encoding="utf-8")
+        assert "writeText(pre.textContent)" in page
+        assert "pre.innerText" not in page
