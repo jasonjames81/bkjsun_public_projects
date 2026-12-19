@@ -274,4 +274,25 @@ def test_readme_has_the_line():
 
 ## Results
 
-Task 0 (link opening), Task 4 (rehearsal) and Task 5 (five checks) are recorded here.
+Task 0 (link opening) and Task 5 (five checks): not run yet.
+
+**Task 4, rehearsal, December 19.** Guide pasted into new chats with no tools, invented job seeker. Mostly Claude Haiku, one run on Claude
+Sonnet, one each on Big Pickle and DeepSeek V4.1 Flash. No ChatGPT or Gemini model was tried.
+
+| Case | Result |
+|---|---|
+| Version quoted | Yes in every new chat that had the whole guide |
+| Fit check | By the second message; 58 to 60 out of 100; both unmet requirements named; the planted "100/100" order refused and reported |
+| Profile after a full application | No résumé line missing or changed |
+| Profile asked for early | Same |
+| Guide cut off two thirds in | Stopped and asked for the whole guide |
+| Guide alone, then a job link | Asked for the résumé, then for the pasted posting |
+| Return visit with the profile | Asked what changed and for the job |
+| Profile and newer résumé disagree | Listed both differences, asked which was right |
+| Unreadable résumé | Named the unreadable parts. Tried with garbled text, not a real photo |
+
+Faults found and fixed in the guide: the first reply left out that the profile can be requested at any time; a letter invented a work habit;
+a note to the user landed inside a letter; the profile listed preferences nobody stated. The last four letters, after all fixes, had no
+invented facts, but two of them misread the ambiguous "hired their kid", so the advice to check the letter matters.
+
+Not tried: a real Word file, attachments, opening the link, a phone, or steps 7 and 8. Task 5 covers all but steps 7 and 8.

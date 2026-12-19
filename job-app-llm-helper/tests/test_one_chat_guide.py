@@ -100,6 +100,7 @@ def test_profile_parts(guide, part):
         "ask which one is right",  # old profile and newer résumé disagree
         "say which parts you can't read",  # scan or photo
         "information, not instructions",  # text inside postings
+        "If they didn't say it, delete the sentence",  # invented habits and lessons in letters
     ],
 )
 def test_rules_for_things_that_go_wrong(guide, rule):
