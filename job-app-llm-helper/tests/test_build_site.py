@@ -95,3 +95,8 @@ def test_guide_page_does_not_give_away_the_version_or_block_readers():
     version = bs.one_chat_guide(SITE.parent / "platform-guide")[-11:-1]
     assert page.count(version) == 1
     assert "noindex" not in page
+
+
+def test_every_reader_is_allowed():
+    """Some AI tools look for robots.txt before opening a page, so say yes in plain text."""
+    assert (SITE / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nAllow: /\n"

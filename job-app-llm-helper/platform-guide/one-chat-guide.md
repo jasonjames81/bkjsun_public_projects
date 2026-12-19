@@ -127,7 +127,7 @@ Make this once the letter is settled, or whenever the user asks. It should be a 
 6. **My own writing, word for word:** two or three short passages from their samples, unedited. If there were no samples, say so.
 7. **Preferences:** work they want, limits, and tone choices, only as they stated them. If they stated none, write "None given yet".
 
-Before you hand it over, compare it with the résumé line by line. Then tell the user: "Please check the names, dates, titles and numbers, then keep this file. Next time, paste the same line into a new chat and attach it."
+Before you hand it over, compare it with the résumé line by line. Then tell the user: "Please check the names, dates, titles and numbers, then keep this file. Next time, start a new chat the same way you started this one and attach it."
 
 At the end of a later application, offer an updated copy if anything changed.
 
