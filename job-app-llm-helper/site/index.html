@@ -80,30 +80,31 @@
 
 <main class="wrap">
 <section id="start">
-  <h2>Start here: copy, paste, go</h2>
+  <h2>Start here: paste one line</h2>
   <p class="lead">No setup and no account with us. It works in the AI chat you already use, including the free plans.</p>
 
   <ol>
-    <li>Copy the whole guide.
-      <button class="copy-btn copy-btn-primary" data-copy="guide">Copy the whole guide</button>
+    <li>Copy this line.
+      <div id="paste-line">
+        <!-- INJECT:paste-line --><pre class="paste-block">Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/guide</pre><!-- /INJECT:paste-line -->
+      </div>
+      <button class="copy-btn copy-btn-primary" data-copy="paste-line">Copy the line</button>
     </li>
-    <li>Paste it into a new chat.
+    <li>Paste it into a new chat and send it. Claude and ChatGPT can open with the line already filled in.
       <div class="open-row">
-      <a class="btn secondary" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
-      <a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
-      <a class="btn secondary" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>
+        <!-- INJECT:open-buttons --><a class="btn secondary" href="https://claude.ai/new?q=Help%20me%20apply%20for%20a%20job%20using%20this%20guide%3A%20https%3A%2F%2Fjob-app-helper-iota.vercel.app%2Fguide" target="_blank" rel="noopener">Open Claude</a><a class="btn secondary" href="https://chatgpt.com/?q=Help%20me%20apply%20for%20a%20job%20using%20this%20guide%3A%20https%3A%2F%2Fjob-app-helper-iota.vercel.app%2Fguide" target="_blank" rel="noopener">Open ChatGPT</a><!-- /INJECT:open-buttons -->
+        <a class="btn secondary" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>
       </div>
     </li>
     <li>Attach your résumé and something you've written. One or two pieces is enough to start. Three or four of different kinds (a cover letter, a work email, a report) show best how you write. Then paste the job posting.</li>
   </ol>
 
-  <p>The AI tells you how well you match, asks a few questions, and writes the letter in your style. At the end it makes a file called <strong>My job profile</strong>. Keep it. Next time, copy the guide again and attach that file, and you can skip the questions about your background.</p>
+  <p>The AI tells you how well you match, asks a few questions, and writes the letter in your style. At the end it makes a file called <strong>My job profile</strong>. Keep it. Next time, paste the same line and attach that file, and you can skip the questions about your background.</p>
 
-  <p>Using Gemini? You can paste this line in place of the guide:</p>
-  <div id="paste-line">
-    <!-- INJECT:paste-line --><pre class="paste-block">Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/guide</pre><!-- /INJECT:paste-line -->
+  <div class="card">
+    <p style="margin-top:0"><strong>The AI says it can't open the link?</strong> Copy the whole guide and paste that into the chat. It works the same way.</p>
+    <button class="copy-btn" data-copy="guide">Copy the whole guide</button>
   </div>
-  <button class="copy-btn" data-copy="paste-line">Copy the line</button>
 
   <details>
     <summary>See the guide</summary>

@@ -15,7 +15,13 @@ Both follow the same workflow: job fit check → useful details → employer que
 
 You can set up a job-application assistant using Claude Projects, ChatGPT Projects, or Gemini Notebooks — all work on free tiers. The LLM handles the full workflow using your resume and writing samples stored in the project — it builds a voice fingerprint from them.
 
-The quickest way is to open https://job-app-helper-iota.vercel.app/guide, press "Copy the whole guide", paste it into a new chat in Claude, ChatGPT or Gemini, and attach your résumé. The project setup below suits people who apply often.
+The quickest way needs no setup. Paste this line into a new chat in Claude, ChatGPT or Gemini, then attach your résumé:
+
+```
+Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/guide
+```
+
+If the AI can't open the link, open it yourself, press "Copy the whole guide", and paste that instead. The project setup below suits people who apply often.
 
 ### Free vs paid
 

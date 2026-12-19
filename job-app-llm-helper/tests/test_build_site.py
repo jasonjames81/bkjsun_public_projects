@@ -1,6 +1,9 @@
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 sys.path.insert(0, str(SITE))
@@ -122,9 +125,20 @@ def test_start_comes_first_and_projects_later():
     assert [page.index(x) for x in order] == sorted(page.index(x) for x in order)
 
 
-def test_readme_starts_with_the_guide_page():
+def test_readme_starts_with_the_line():
     readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
-    assert readme.index(f"{bs.SITE_URL}/guide") < readme.index("Setup (one-time")
+    assert readme.index(bs.PASTE_LINE) < readme.index("Setup (one-time")
+
+
+@pytest.mark.parametrize("key", ["claude", "chatgpt"])
+def test_open_link_carries_only_the_line(key):
+    assert parse_qs(urlsplit(bs.open_link(key)).query) == {"q": [bs.PASTE_LINE]}
+
+
+def test_line_is_shown_before_any_button_that_sends_it():
+    page = bs.build(SITE.parent)
+    for key in ("claude", "chatgpt"):
+        assert page.index(bs.render_block(bs.PASTE_LINE)) < page.index(f'href="{bs.open_link(key)}"')
 
 
 def test_copy_buttons_read_text_that_is_hidden():

@@ -274,7 +274,12 @@ def test_readme_has_the_line():
 
 ## Results
 
-Task 0 (link opening) and Task 5 (five checks): not run yet.
+**Opening the link (Task 5, check 1), December 19, run by the owner.** Gemini opened `/guide` after a first failure. Claude and ChatGPT said they
+could not, yet both opened the same address with `?v=2` added, the site's front page, the copies on GitHub and GitHub Pages, and another
+vercel.app site. The likely cause is a remembered failure from a first try made around the time the page went live; not proven. Lesson: check
+that a new page is live before giving an AI its address. The pasted guide worked in Claude and ChatGPT. Checks 2 to 5: not reported yet.
+
+Changes after that test, version 2026-12-19.2: shorter replies, a fixed first message, advice on how many writing samples to share.
 
 **Task 4, rehearsal, December 19.** Guide pasted into new chats with no tools, invented job seeker. Mostly Claude Haiku, one run on Claude
 Sonnet, one each on Big Pickle and DeepSeek V4.1 Flash. No ChatGPT or Gemini model was tried.
