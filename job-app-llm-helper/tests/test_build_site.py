@@ -100,3 +100,28 @@ def test_guide_page_does_not_give_away_the_version_or_block_readers():
 def test_every_reader_is_allowed():
     """Some AI tools look for robots.txt before opening a page, so say yes in plain text."""
     assert (SITE / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nAllow: /\n"
+
+
+def test_front_page_has_the_whole_guide_and_the_line():
+    page = bs.build(SITE.parent)
+    assert bs.render_block(bs.one_chat_guide(SITE.parent / "platform-guide")) in page
+    assert bs.render_block(bs.PASTE_LINE) in page
+
+
+def test_front_page_shows_what_changed():
+    changes = bs.guide_changes(SITE.parent / "platform-guide")
+    assert changes[0][0] == bs.one_chat_guide(SITE.parent / "platform-guide")[-11:-1]
+    page = bs.build(SITE.parent)
+    for date, text in changes:
+        assert f"<li><strong>{date}</strong>: {text}</li>" in page
+
+
+def test_start_comes_first_and_projects_later():
+    page = bs.build(SITE.parent)
+    order = ['id="start"', 'id="browser"', "Apply often? Keep everything in a project", 'id="download"']
+    assert [page.index(x) for x in order] == sorted(page.index(x) for x in order)
+
+
+def test_readme_starts_with_the_guide_page():
+    readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
+    assert readme.index(f"{bs.SITE_URL}/guide") < readme.index("Setup (one-time")
