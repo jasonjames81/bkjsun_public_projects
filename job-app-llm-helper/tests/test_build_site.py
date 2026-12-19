@@ -92,7 +92,7 @@ def test_guide_is_the_last_thing_on_the_page():
 
 def test_guide_page_does_not_give_away_the_version_or_block_readers():
     page = (SITE / "guide.html").read_text(encoding="utf-8")
-    version = bs.one_chat_guide(SITE.parent / "platform-guide")[-11:-1]
+    version = bs.guide_version(SITE.parent / "platform-guide")
     assert page.count(version) == 1
     assert "noindex" not in page
 

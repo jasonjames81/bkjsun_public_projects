@@ -123,6 +123,15 @@ def one_chat_guide(guide_dir: Path) -> str:
     return extract_below_divider((guide_dir / "one-chat-guide.md").read_text(encoding="utf-8"))
 
 
+def guide_version(guide_dir: Path) -> str:
+    """Return the version in the guide's last line, e.g. '2026-12-19' or '2026-12-19.2'."""
+    last = one_chat_guide(guide_dir).splitlines()[-1]
+    match = re.fullmatch(r"END OF GUIDE \(version (\S+)\)", last)
+    if not match:
+        raise ValueError("the guide's last line must be 'END OF GUIDE (version ...)'")
+    return match.group(1)
+
+
 def build_guide_page(project_dir: Path) -> str:
     """Read site/guide.html + all sources, return rendered HTML with the guide block injected."""
     html = (project_dir / "site" / "guide.html").read_text(encoding="utf-8")

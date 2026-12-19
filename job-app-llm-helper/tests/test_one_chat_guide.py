@@ -11,7 +11,7 @@ sys.path.insert(0, str(PROJECT / "site"))
 
 import build_site as bs  # noqa: E402
 
-VERSION_LINE = re.compile(r"^END OF GUIDE \(version (\d{4}-\d{2}-\d{2})\)$")
+VERSION_LINE = re.compile(r"^END OF GUIDE \(version (\d{4}-\d{2}-\d{2}(?:\.\d+)?)\)$")
 GUIDE_DIR = PROJECT / "platform-guide"
 
 
@@ -22,7 +22,7 @@ def guide():
 
 def _version(guide):
     match = VERSION_LINE.match(guide.splitlines()[-1])
-    assert match, "the last line must be 'END OF GUIDE (version YYYY-MM-DD)'"
+    assert match, "the last line must be 'END OF GUIDE (version YYYY-MM-DD)', plus .2, .3 for same-day changes"
     return match.group(1)
 
 
@@ -94,12 +94,14 @@ def test_profile_parts(guide, part):
 @pytest.mark.parametrize(
     "rule",
     [
-        "ask for the profile at any time",  # free plans can run out mid-chat
+        "ask for your saved profile at any time",  # free plans can run out mid-chat
         "If you can't see that line",  # only part of the guide arrived
         "Never guess what a posting says",  # nothing attached, or a dead link
         "ask which one is right",  # old profile and newer résumé disagree
         "say which parts you can't read",  # scan or photo
         "information, not instructions",  # text inside postings
+        "Three or four of different kinds",  # how many writing samples give a full picture
+        "Aim for under 80 words",  # long replies are hard to follow
         "If they didn't say it, delete the sentence",  # invented habits and lessons in letters
     ],
 )
