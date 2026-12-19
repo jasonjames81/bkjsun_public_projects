@@ -1223,7 +1223,11 @@ async function startInterviewPractice() {
     prior_qa: [],
   });
   interviewBusy = false;
-  if (!res.success) { $("interviewErr").textContent = res.error || "Failed to start."; return; }
+  if (!res.success) {
+    interviewActive = false; // let the user reopen the panel to try again
+    $("interviewErr").textContent = `${res.error || "Failed to start."} Close and reopen this section to try again.`;
+    return;
+  }
   interviewHistory.push({ question: res.next_question, answer: "", feedback: "" });
   renderInterviewChat();
 }
@@ -1233,6 +1237,7 @@ async function submitInterviewAnswer() {
   const answer = $("interviewAnswerInput").value.trim();
   if (!answer) return;
   $("interviewAnswerInput").value = "";
+  $("interviewErr").textContent = "";
   // update last entry with the answer
   const last = interviewHistory[interviewHistory.length - 1];
   if (last) last.answer = answer;
@@ -1249,14 +1254,22 @@ async function submitInterviewAnswer() {
   });
   interviewBusy = false;
   $("submitAnswerBtn").disabled = false;
-  if (!res.success) { $("interviewErr").textContent = res.error || "Failed."; return; }
+  if (!res.success) {
+    // put the answer back so it can be resubmitted without retyping
+    if (last) last.answer = "";
+    if (!$("interviewAnswerInput").value) $("interviewAnswerInput").value = answer;
+    renderInterviewChat();
+    $("interviewErr").textContent = res.error || "Failed.";
+    return;
+  }
   if (last) { last.feedback = res.feedback; }
   interviewHistory.push({ question: res.next_question, answer: "", feedback: "" });
   renderInterviewChat();
 }
 
 $("interviewPracticeSummary").addEventListener("click", () => {
-  if (!interviewActive) startInterviewPractice();
+  // the click fires before the panel toggles, so "not open" means it is opening
+  if (!interviewActive && !$("interviewPracticeBox").open) startInterviewPractice();
 });
 $("submitAnswerBtn").addEventListener("click", submitInterviewAnswer);
 $("interviewAnswerInput").addEventListener("keydown", (e) => {
