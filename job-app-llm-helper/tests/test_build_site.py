@@ -1,3 +1,4 @@
+import re
 import sys
 from pathlib import Path
 
@@ -68,3 +69,29 @@ def test_committed_per_platform_md_is_current():
             f"project-instructions-{key}.md is stale — run "
             "`python site/build_site.py` and commit the result"
         )
+
+
+def test_paste_line():
+    assert bs.PASTE_LINE == (
+        "Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/guide"
+    )
+
+
+def test_guide_page_is_current_and_whole():
+    page = (SITE / "guide.html").read_text(encoding="utf-8")
+    assert bs.build_guide_page(SITE.parent) == page
+    assert bs.render_block(bs.one_chat_guide(SITE.parent / "platform-guide")) in page
+
+
+def test_guide_is_the_last_thing_on_the_page():
+    page = (SITE / "guide.html").read_text(encoding="utf-8")
+    after = page.split("<!-- /INJECT:one-chat-guide -->")[1]
+    visible = re.sub(r"<script.*?</script>|<[^>]+>", "", after, flags=re.S)
+    assert visible.strip() == ""
+
+
+def test_guide_page_does_not_give_away_the_version_or_block_readers():
+    page = (SITE / "guide.html").read_text(encoding="utf-8")
+    version = bs.one_chat_guide(SITE.parent / "platform-guide")[-11:-1]
+    assert page.count(version) == 1
+    assert "noindex" not in page
