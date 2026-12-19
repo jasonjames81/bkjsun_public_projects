@@ -56,6 +56,21 @@ ANTI_PATTERNS = [
     # 2026 audit reconciliation (sync with project-instructions-core.md blacklist)
     "elevate",
     "empower",
+    # 2026 model-family tells (phrases current models overuse)
+    "this matters",
+    "is more than a",
+    "dependable",
+    "not simply",
+    "rather than relying on",
+    "may provide",
+    "bridges the gap",
+    "fast-paced world",
+    "half the battle",
+    "heavy lifting",
+    "furthermore",
+    "conversely",
+    "drastically",
+    "unmatched",
 ]
 
 _MIN_BACKGROUND_CHARS = 40
