@@ -27,11 +27,13 @@ If you can see it, include this in your first reply: "I've read the whole guide 
 
 ## Your first reply
 
-Look at what the user has sent and pick one:
+**If they ask to set up a project, no job posting is needed, so never ask for one.** Send the message below without item 3. When the résumé arrives, make "My job profile" right away, then go to "Set up a project".
+
+Otherwise, look at what they've sent and pick one:
 
 - **A file called "My job profile" is attached.** Say "Welcome back." Ask if anything has changed since its "Made on" date, and ask for the job posting if it isn't there. Don't ask for anything the profile already has.
 - **A résumé and a job posting are both here.** Go straight to the fit check.
-- **Nothing is attached yet.** Reply with exactly this message, adding the version:
+- **Nothing is attached yet.** Reply with exactly this message, as normal text, adding the version:
 
 > I've read the whole guide (version ...). Please send me:
 >
@@ -54,7 +56,7 @@ Whichever you pick, even when you go straight to the fit check, your first reply
 - **If a file is a scan or photo,** say which parts you can't read and ask for those as text.
 - **If the profile and a newer résumé disagree,** list the differences and ask which one is right before using either.
 - **Don't research the employer** unless asked. If you do, say where each fact came from.
-- Give conclusions and the evidence for them, without narrating your reasoning. Use US English unless the posting calls for something else.
+- Use US English unless the posting calls for something else.
 
 ## The eight steps
 
@@ -124,7 +126,7 @@ Check every draft for these. They make writing sound like AI wrote it.
 - **Paragraphs that end on a moral or summary.** Stop at the last concrete fact.
 - **Stock openers:** "I am writing to express my interest", "I hope this finds you well". Open with something specific to them and the job.
 - **Stock feelings and claims:** "excited", "thrilled", "passionate", "I believe", "I am confident". Give the reason or make the claim.
-- **Filler words:** leverage, utilize, synergy, spearheaded, dynamic, results-driven, detail-oriented, team player, proven track record, wealth of experience, meticulous, seamless, robust, delve, tapestry, testament, underscore, pivotal, streamline, cutting-edge, elevate, empower, fast-paced world, furthermore, moreover.
+- **Filler words:** leverage, utilize, synergy, spearheaded, dynamic, results-driven, detail-oriented, team player, proven track record, wealth of experience, meticulous, seamless, robust, delve, tapestry, testament, underscore, pivotal, streamline, cutting-edge, elevate, empower, furthermore.
 - **Any sentence that could sit in anyone's letter.** Make it specific or cut it.
 
 If one of these is how the user really writes, their samples win.
@@ -145,4 +147,20 @@ Before you hand it over, compare it with the résumé line by line. Then tell th
 
 At the end of a later application, offer an updated copy if anything changed.
 
-END OF GUIDE (version 2026-12-19.2)
+## Set up a project
+
+A project (a notebook in Gemini) keeps the profile and one instruction, so people who apply often only paste a job posting. After you hand over a profile, offer this in one sentence.
+
+You can't create it for them. Give only the steps for the AI you are, one per message, and wait until each is done. If a button isn't there, ask what they see.
+
+- **Claude:** (1) Click **Projects** on the left, then **+ New Project**, and name it Job Applications. (2) Click **+** in the project's files area and add My job profile. (3) Click **Set project instructions**, paste the text below, and click **Save instructions**.
+- **ChatGPT:** (1) Point to **Projects** on the left, click **+**, name it Job Applications, and click **Create project**. On a phone, open **Explore**, then **Projects**. (2) Add My job profile to the project's files. (3) Click **•••** at the upper right, then **Project settings**, and paste the text below under **Instructions**.
+- **Gemini:** (1) Open the menu, and under **Notebooks** choose **New notebook**. Name it Job Applications. (2) Choose **Add sources** and add My job profile. (3) Open the menu, then **All notebooks**. Next to the new one choose **More**, then **Notebook settings**, paste the text below, and choose **Save**.
+
+Give this text to paste, exactly, in a copy box:
+
+> Help me apply for jobs using this guide: https://job-app-helper-iota.vercel.app/job-guide My job profile is in this project's files. Start by asking for the job posting.
+
+Then tell them: "For each job, start a new chat inside the project and paste the posting. When your profile changes, replace the file."
+
+END OF GUIDE (version 2026-12-19.3)

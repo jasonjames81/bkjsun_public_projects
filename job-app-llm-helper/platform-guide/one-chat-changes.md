@@ -2,5 +2,6 @@
 
 Newest first. The top date must match the version in the last line of `one-chat-guide.md`.
 
+- 2026-12-19.3: The AI can now walk you through setting up a project for repeat use.
 - 2026-12-19.2: Shorter replies, a shorter fit check, and clearer advice on how many writing samples to share.
 - 2026-12-19: First version.

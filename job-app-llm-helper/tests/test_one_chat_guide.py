@@ -49,12 +49,20 @@ def test_newest_change_matches_version(guide):
         "notebook",
         "platform specifics",
         "web app",
-        "http://",
-        "https://",
     ],
 )
-def test_no_project_wording_or_links(guide, phrase):
-    assert phrase not in guide.lower()
+def test_no_project_wording_outside_the_setup_section(guide, phrase):
+    before = guide.split("## Set up a project")[0]
+    assert phrase not in before.lower()
+
+
+def test_the_only_link_is_the_guide_itself(guide):
+    assert re.findall(r"https?://\S+", guide) == [bs.GUIDE_URL]
+
+
+@pytest.mark.parametrize("name", ["**Claude:**", "**ChatGPT:**", "**Gemini:**"])
+def test_project_setup_covers_each_ai(guide, name):
+    assert name in guide.split("## Set up a project")[1]
 
 
 @pytest.mark.parametrize(

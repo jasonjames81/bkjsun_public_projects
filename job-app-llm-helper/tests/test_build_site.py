@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 from pathlib import Path
@@ -14,11 +15,6 @@ import build_site as bs  # noqa: E402
 def test_extract_below_divider():
     md = "# Title\n\nintro\n\n---\n\nreal body\nmore\n"
     assert bs.extract_below_divider(md) == "real body\nmore"
-
-
-def test_extract_message_body():
-    md = "# Title\n\ntip\n\n---\n\nbody line 1\nbody line 2\n\n---\n\n## Tips\n- x\n"
-    assert bs.extract_message_body(md) == "body line 1\nbody line 2"
 
 
 def test_render_block_escapes():
@@ -76,25 +72,25 @@ def test_committed_per_platform_md_is_current():
 
 def test_paste_line():
     assert bs.PASTE_LINE == (
-        "Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/guide"
+        "Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide"
     )
 
 
 def test_guide_page_is_current_and_whole():
-    page = (SITE / "guide.html").read_text(encoding="utf-8")
+    page = (SITE / "job-guide.html").read_text(encoding="utf-8")
     assert bs.build_guide_page(SITE.parent) == page
     assert bs.render_block(bs.one_chat_guide(SITE.parent / "platform-guide")) in page
 
 
 def test_guide_is_the_last_thing_on_the_page():
-    page = (SITE / "guide.html").read_text(encoding="utf-8")
+    page = (SITE / "job-guide.html").read_text(encoding="utf-8")
     after = page.split("<!-- /INJECT:one-chat-guide -->")[1]
     visible = re.sub(r"<script.*?</script>|<[^>]+>", "", after, flags=re.S)
     assert visible.strip() == ""
 
 
 def test_guide_page_does_not_give_away_the_version_or_block_readers():
-    page = (SITE / "guide.html").read_text(encoding="utf-8")
+    page = (SITE / "job-guide.html").read_text(encoding="utf-8")
     version = bs.guide_version(SITE.parent / "platform-guide")
     assert page.count(version) == 1
     assert "noindex" not in page
@@ -119,15 +115,29 @@ def test_front_page_shows_what_changed():
         assert f"<li><strong>{date}</strong>: {text}</li>" in page
 
 
-def test_start_comes_first_and_projects_later():
+def test_start_comes_first_then_projects_then_the_app():
     page = bs.build(SITE.parent)
-    order = ['id="start"', 'id="browser"', "Apply often? Keep everything in a project", 'id="download"']
+    order = ['id="start"', 'id="project"', 'id="download"']
     assert [page.index(x) for x in order] == sorted(page.index(x) for x in order)
+    assert bs.render_block(bs.PROJECT_LINE) in page
+
+
+def test_every_copy_button_has_text_to_copy():
+    page = bs.build(SITE.parent)
+    for target in re.findall(r'data-copy(?:-open)?="([^"]+)"', page):
+        block = page.split(f'<div id="{target}">')[1].split("</div>")[0]
+        assert '<pre class="paste-block">' in block
+
+
+def test_the_first_guide_address_still_works():
+    """/guide was public for a few hours and may be in someone's notes."""
+    config = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))
+    assert {"source": "/guide", "destination": "/job-guide"} in config["rewrites"]
 
 
 def test_readme_starts_with_the_line():
     readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
-    assert readme.index(bs.PASTE_LINE) < readme.index("Setup (one-time")
+    assert readme.index(bs.PASTE_LINE) < readme.index("Setup by hand (one-time")
 
 
 @pytest.mark.parametrize("key", ["claude", "chatgpt"])
@@ -135,15 +145,9 @@ def test_open_link_carries_only_the_line(key):
     assert parse_qs(urlsplit(bs.open_link(key)).query) == {"q": [bs.PASTE_LINE]}
 
 
-def test_line_is_shown_before_any_button_that_sends_it():
-    page = bs.build(SITE.parent)
-    for key in ("claude", "chatgpt"):
-        assert page.index(bs.render_block(bs.PASTE_LINE)) < page.index(f'href="{bs.open_link(key)}"')
-
-
 def test_copy_buttons_read_text_that_is_hidden():
     """innerText is empty inside a closed <details>, so the main button would copy nothing."""
-    for name in ("index.html", "guide.html"):
+    for name in ("index.html", "job-guide.html"):
         page = (SITE / name).read_text(encoding="utf-8")
         assert "writeText(pre.textContent)" in page
         assert "pre.innerText" not in page
