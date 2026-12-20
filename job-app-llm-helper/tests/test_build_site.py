@@ -151,3 +151,11 @@ def test_copy_buttons_read_text_that_is_hidden():
         page = (SITE / name).read_text(encoding="utf-8")
         assert "writeText(pre.textContent)" in page
         assert "pre.innerText" not in page
+
+
+def test_no_claim_that_data_never_leaves():
+    """Only true with a local model: an API key or CLI login sends the text to that company."""
+    for path in (SITE / "index.html", SITE.parent / "README.md", SITE.parent / "templates" / "index.html"):
+        text = path.read_text(encoding="utf-8").lower()
+        for claim in ("never leaves your computer", "data stays on your machine", "data stays in this browser"):
+            assert claim not in text

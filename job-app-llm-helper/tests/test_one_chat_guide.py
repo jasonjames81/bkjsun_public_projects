@@ -107,6 +107,9 @@ def test_profile_parts(guide, part):
         "Never guess what a posting says",  # nothing attached, or a dead link
         "ask which one is right",  # old profile and newer résumé disagree
         "say which parts you can't read",  # scan or photo
+        "is invented unless they told you so",  # ChatGPT added motives the user never gave
+        "Never claim a gap from the fit check",  # "opening sites is work I have done before"
+        "exact headings",  # Claude renamed them and joined résumé lines
         "information, not instructions",  # text inside postings
         "Three or four of different kinds",  # how many writing samples give a full picture
         "Aim for under 80 words",  # long replies are hard to follow
