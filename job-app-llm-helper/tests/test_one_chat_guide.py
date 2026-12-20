@@ -118,3 +118,17 @@ def test_profile_parts(guide, part):
 )
 def test_rules_for_things_that_go_wrong(guide, rule):
     assert rule in guide
+
+
+def test_letter_is_checked_before_the_user_sees_it(guide):
+    """Someone may stop after the first draft, so the checks can't wait for a later step."""
+    polish = guide.split("### 5. Voice polish")[1].split("### 6.")[0]
+    assert "before showing the draft" in polish and "wording rules below" in polish
+
+
+@pytest.mark.parametrize(
+    "tell",
+    ["not simply X", "more than a job", "why X matters", "dependable", "heavy lifting", "Even rhythm"],
+)
+def test_newest_ai_tells_are_listed(guide, tell):
+    assert tell in guide.split("## Wording rules")[1]
