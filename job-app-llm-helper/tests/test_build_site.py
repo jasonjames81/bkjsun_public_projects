@@ -2,9 +2,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
-
-import pytest
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 sys.path.insert(0, str(SITE))
@@ -140,9 +137,12 @@ def test_readme_starts_with_the_line():
     assert readme.index(bs.PASTE_LINE) < readme.index("Setup by hand (one-time")
 
 
-@pytest.mark.parametrize("key", ["claude", "chatgpt"])
-def test_open_link_carries_only_the_line(key):
-    assert parse_qs(urlsplit(bs.open_link(key)).query) == {"q": [bs.PASTE_LINE]}
+def test_no_button_fills_in_the_prompt_by_link():
+    """Claude warned about a filled-in prompt and refused to open the guide; pasting works."""
+    page = bs.build(SITE.parent)
+    assert "?q=" not in page
+    for address in ("https://claude.ai/new", "https://chatgpt.com/", "https://gemini.google.com/app"):
+        assert f'data-copy-open="paste-line" href="{address}"' in page
 
 
 def test_copy_buttons_read_text_that_is_hidden():

@@ -76,12 +76,13 @@
   <p class="lead">No setup and no account with us. It works in the AI chat you already use, including the free plans.</p>
 
   <ol>
-    <li>Open your AI assistant with the prompt filled in.
+    <li>Choose your AI assistant. The button copies the prompt and opens a new chat. <strong>Paste it in and send.</strong>
       <div class="open-row">
-        <!-- INJECT:open-buttons --><a class="btn secondary" href="https://claude.ai/new?q=Help%20me%20apply%20for%20a%20job%20using%20this%20guide%3A%20https%3A%2F%2Fjob-app-helper-iota.vercel.app%2Fjob-guide%3Fv%3D4" target="_blank" rel="noopener">Open Claude</a><a class="btn secondary" href="https://chatgpt.com/?q=Help%20me%20apply%20for%20a%20job%20using%20this%20guide%3A%20https%3A%2F%2Fjob-app-helper-iota.vercel.app%2Fjob-guide%3Fv%3D4" target="_blank" rel="noopener">Open ChatGPT</a><!-- /INJECT:open-buttons -->
-        <a class="btn secondary" data-copy-open="paste-line" href="https://gemini.google.com/app" target="_blank" rel="noopener">Copy prompt and open Gemini</a>
+        <a class="btn secondary" data-copy-open="paste-line" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+        <a class="btn secondary" data-copy-open="paste-line" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+        <a class="btn secondary" data-copy-open="paste-line" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a>
       </div>
-      <p class="hint">Gemini can't fill it in for you, so its button copies the prompt. Paste it into the chat.</p>
+      <p class="hint">To paste: Ctrl+V, Cmd+V on a Mac, or press and hold in the message box on a phone.</p>
     </li>
     <li>Or use this prompt to point any AI assistant to this guide. Copy it and paste it into a new chat.
       <div id="paste-line">
@@ -323,7 +324,7 @@ END OF GUIDE (version 2026-12-19.4)</pre><!-- /INJECT:one-chat-guide -->
 </footer>
 
 <script>
-  // Gemini can't open with a prompt filled in: copy it, then let the link open.
+  // Copy the prompt, then let the link open. Don't fill it in by link: Claude warns and refuses the guide.
   document.querySelectorAll('[data-copy-open]').forEach(function (link) {
     link.addEventListener('click', function () {
       var pre = document.querySelector('#' + link.getAttribute('data-copy-open') + ' pre.paste-block');
