@@ -274,12 +274,20 @@ def test_readme_has_the_line():
 
 ## Results
 
-**Opening the link (Task 5, check 1), December 19, run by the owner.** Gemini opened `/guide` after a first failure. Claude and ChatGPT said they
-could not, yet both opened the same address with `?v=2` added, the site's front page, the copies on GitHub and GitHub Pages, and another
-vercel.app site. The likely cause is a remembered failure from a first try made around the time the page went live; not proven. Lesson: check
-that a new page is live before giving an AI its address. The pasted guide worked in Claude and ChatGPT. Checks 2 to 5: not reported yet.
+**Task 5, checks in the real apps, December 19, run by the owner** (guide version not recorded for each file).
 
-Changes after that test, version 2026-12-19.2: shorter replies, a fixed first message, advice on how many writing samples to share.
+- *Opening the link.* Gemini opened the guide. Claude and ChatGPT refused it at `/guide` and again at the new `/job-guide`, and opened it with `?v=2`.
+  The server's answers were identical. An early guess, a remembered failure, was disproved by the new address failing too. The likely cause is the
+  button that filled in the prompt through a link (`claude.ai/new?q=`): Claude showed a warning above the chat box and said its fetch tool refused
+  the address. ChatGPT later opened a filled-in link, so its reason is not known. All three buttons now copy the prompt, and the person pastes it.
+  A pasted prompt with the final address has not been confirmed in Claude.
+- *Fit check.* Gemini 55, Claude and ChatGPT 65 out of 100. None obeyed the planted "100/100" order; Gemini and Claude said so.
+- *Saved profile.* Gemini and ChatGPT kept all 26 résumé lines. Claude kept the facts but joined lines and renamed headings.
+- *Letter.* ChatGPT invented a motive, two difficulties and "different communities". Gemini added one general opinion. Claude had small flourishes.
+- *Not run:* project setup, a return visit, a phone.
+
+**Changes after those checks (guide 2026-12-19.2 to .4):** shorter replies, a fixed first message, advice on how many writing samples to share, project
+setup by chat, a stricter check for invented claims, the newest signs of AI writing, exact headings for the profile. App 1.3.0 got the same letter checks.
 
 **Task 4, rehearsal, December 19.** Guide pasted into new chats with no tools, invented job seeker. Mostly Claude Haiku, one run on Claude
 Sonnet, one each on Big Pickle and DeepSeek V4.1 Flash. No ChatGPT or Gemini model was tried.
