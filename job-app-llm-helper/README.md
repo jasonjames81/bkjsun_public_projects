@@ -5,7 +5,7 @@
 Two ways to use this project:
 
 1. **Use in Browser** — set up a reusable job-application assistant using Claude Projects, ChatGPT Projects, or Gemini Notebooks. No install, no API key. Your resume and writing samples live in your platform's project files; the assistant builds a voice fingerprint from them.
-2. **Download the app** — a self-hosted Flask app that does the same thing locally, with your own API key, CLI login, or Ollama model. Your data stays on your machine.
+2. **Download the app** — a self-hosted Flask app that does the same thing locally, with your own API key, CLI login, or Ollama model. Your profile is saved on your machine and sent only to the AI provider you pick (nowhere, if you use a local Ollama model).
 
 Both follow the same workflow: job fit check → useful details → employer questions → draft cover letter → voice polish → refine → résumé & LinkedIn tune-up → interview prep.
 
@@ -18,7 +18,7 @@ You can set up a job-application assistant using Claude Projects, ChatGPT Projec
 The quickest way needs no setup. Paste this line into a new chat in Claude, ChatGPT or Gemini, then attach your résumé:
 
 ```
-Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide
+Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide?v=4
 ```
 
 If the AI can't open the link, open it yourself, press "Copy the whole guide", and paste that instead.
@@ -26,7 +26,7 @@ If the AI can't open the link, open it yourself, press "Copy the whole guide", a
 **Applying often?** Use this prompt instead. The AI makes your job profile, then walks you through setting up a project that keeps it:
 
 ```
-Help me set up a job application project using this guide: https://job-app-helper-iota.vercel.app/job-guide
+Help me set up a job application project using this guide: https://job-app-helper-iota.vercel.app/job-guide?v=4
 ```
 
 Projects are on the free plans of Claude (up to 5 projects), ChatGPT (5 files per project) and Gemini, which calls them notebooks (50 sources each). Checked December 19, 2026.
@@ -39,7 +39,7 @@ Projects are on the free plans of Claude (up to 5 projects), ChatGPT (5 files pe
 
 **Link-fetch note:** If a URL fails to load, the LLM will ask you to paste the text instead. This is normal — paste the job description directly when that happens.
 
-**Privacy note:** Your resume, writing samples, and voice fingerprint live with the platform provider (Anthropic, OpenAI, or Google). Consumer tiers may use your data to improve models unless you opt out. If you need everything to stay on your machine, use the [downloadable app](#download-the-app) instead.
+**Privacy note:** Your resume, writing samples, and voice fingerprint live with the platform provider (Anthropic, OpenAI, or Google). Consumer tiers may use your data to improve models unless you opt out. If you need everything to stay on your machine, use the [downloadable app](#download-the-app) with a local Ollama model. With an API key or CLI login, the app sends your text to that provider too.
 
 ---
 
@@ -51,9 +51,9 @@ your own resume and writing samples. It runs on **whatever LLM access you have**
 bring-your-own API key (Anthropic / OpenAI / Google), a logged-in AI CLI (Claude / Codex /
 Gemini), or a local Ollama model.
 
-Everything runs on your own machine. Your profile lives in your browser's `localStorage`; your
-API key is stored locally (file permissions `0600`). Nothing is uploaded except the request to
-the provider you pick.
+The app runs on your own machine. Your profile lives in your browser's `localStorage`; your
+API key is stored locally (file permissions `0600`). Your resume, samples and the job posting
+are sent to the provider you pick each time it writes. With a local Ollama model, they stay on your machine.
 
 ### Download & run
 
