@@ -400,3 +400,72 @@ def test_cli_login_route_not_installed(client, monkeypatch):
 
     bad = client.post("/providers/cli-login", json={"name": "nope"})
     assert bad.status_code == 400
+
+
+def _capture_letter_prompts(monkeypatch):
+    prompts = []
+
+    def fake(prompt, **_kw):
+        prompts.append(prompt)
+        return "Dear Hiring Manager,\n\nI ran a program.\n\nSincerely,\nDana"
+
+    monkeypatch.setattr(generator, "call_llm", fake)
+    generator.generate_cover_letter(
+        {"applicant_name": "Dana Example", "background": "Ran a food pantry for 300 families.",
+         "stories": "We moved it to Saturdays.", "writing_samples": ""},
+        "Manager", "Example Org", "Run our pantry.", "We feed people.", "I can start in May.",
+        [{"question": "Proudest result?", "answer": "Waiting time fell to nine minutes."}],
+    )
+    return prompts
+
+
+def test_letter_check_sees_the_applicants_own_facts(monkeypatch):
+    """The check can only remove invented claims if it knows what the applicant supplied."""
+    draft_prompt, check_prompt = _capture_letter_prompts(monkeypatch)
+    for fact in ("300 families", "moved it to Saturdays", "nine minutes", "start in May", "Run our pantry"):
+        assert fact in check_prompt
+    assert "delete" in check_prompt.lower() and "why they did something" in check_prompt
+
+
+def test_letter_prompt_does_not_invite_new_details(monkeypatch):
+    draft_prompt, _ = _capture_letter_prompts(monkeypatch)
+    assert "add details and context not already in the resume" not in draft_prompt
+    assert "motives, opinions, feelings" in draft_prompt
+
+
+@pytest.mark.parametrize(
+    "tell", ["not simply X", "thank you for considering my application", "all about the same length"]
+)
+def test_both_letter_passes_name_the_newest_tells(monkeypatch, tell):
+    for prompt in _capture_letter_prompts(monkeypatch):
+        assert tell in prompt
+
+
+def test_letter_check_keeps_greeting_and_signature(monkeypatch):
+    _, check_prompt = _capture_letter_prompts(monkeypatch)
+    assert "Keep the contact details, date, greeting, closing and signature" in check_prompt
+
+
+@pytest.mark.parametrize(
+    "letter,expected_end",
+    [
+        ("Dear Hiring Manager,\n\nI ran a program.", "\n\nSincerely,\nDana Example"),
+        ("Dear A,\n\nText.\n\nSincerely,\n\nDana Example", "Text.\n\nSincerely,\n\nDana Example"),
+        ("Dear A,\n\nText.\n\nWarmly,\nDana Example\ndana@example.com", "Warmly,\nDana Example\ndana@example.com"),
+        ("Dear A,\n\nText.\n\nSincerely,", "Text.\n\nSincerely,\nDana Example"),
+        ("Dear A,\n\nText.\n\nDana Example", "Text.\n\nDana Example"),
+    ],
+)
+def test_letter_always_ends_with_a_signature(letter, expected_end):
+    out = generator._ensure_signature(letter, "Dana Example")
+    assert out.endswith(expected_end)
+    assert out.count("Dana Example") == 1
+
+
+def test_signature_is_not_made_up_without_a_name():
+    assert generator._ensure_signature("Dear A,\n\nText.", "the applicant") == "Dear A,\n\nText."
+
+
+def test_thanks_in_the_body_is_not_taken_for_a_closing():
+    letter = "Dear A,\n\nText.\n\nThank you for the tour of the pantry last week, which helped me see it."
+    assert generator._ensure_signature(letter, "Dana Example").endswith("Sincerely,\nDana Example")
