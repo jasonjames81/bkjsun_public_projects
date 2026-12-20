@@ -71,6 +71,9 @@ ANTI_PATTERNS = [
     "conversely",
     "drastically",
     "unmatched",
+    "thank you for considering my application",
+    "the opportunity to contribute",
+    "why this matters",
 ]
 
 _MIN_BACKGROUND_CHARS = 40
