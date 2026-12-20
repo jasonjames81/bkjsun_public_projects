@@ -35,7 +35,8 @@ PLATFORMS = [
 ]
 
 SITE_URL = "https://job-app-helper-iota.vercel.app"
-GUIDE_URL = f"{SITE_URL}/job-guide"
+# "?v=" is a workaround: on 2026-12-19 Claude and ChatGPT opened the page with it and not without it.
+GUIDE_URL = f"{SITE_URL}/job-guide?v=4"
 PASTE_LINE = f"Help me apply for a job using this guide: {GUIDE_URL}"
 PROJECT_LINE = f"Help me set up a job application project using this guide: {GUIDE_URL}"
 

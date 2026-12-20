@@ -157,7 +157,7 @@ You can't create it for them. Give only the steps for the AI you are, one per me
 
 Give this text to paste, exactly, in a copy box:
 
-> Help me apply for jobs using this guide: https://job-app-helper-iota.vercel.app/job-guide My job profile is in this project's files. Start by asking for the job posting.
+> Help me apply for jobs using this guide: https://job-app-helper-iota.vercel.app/job-guide?v=4 My job profile is in this project's files. Start by asking for the job posting.
 
 Then tell them: "For each job, start a new chat inside the project and paste the posting. When your profile changes, replace the file."
 

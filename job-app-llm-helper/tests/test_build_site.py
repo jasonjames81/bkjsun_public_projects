@@ -72,7 +72,7 @@ def test_committed_per_platform_md_is_current():
 
 def test_paste_line():
     assert bs.PASTE_LINE == (
-        "Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide"
+        "Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide?v=4"
     )
 
 

@@ -18,7 +18,7 @@ You can set up a job-application assistant using Claude Projects, ChatGPT Projec
 The quickest way needs no setup. Paste this line into a new chat in Claude, ChatGPT or Gemini, then attach your résumé:
 
 ```
-Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide
+Help me apply for a job using this guide: https://job-app-helper-iota.vercel.app/job-guide?v=4
 ```
 
 If the AI can't open the link, open it yourself, press "Copy the whole guide", and paste that instead.
@@ -26,7 +26,7 @@ If the AI can't open the link, open it yourself, press "Copy the whole guide", a
 **Applying often?** Use this prompt instead. The AI makes your job profile, then walks you through setting up a project that keeps it:
 
 ```
-Help me set up a job application project using this guide: https://job-app-helper-iota.vercel.app/job-guide
+Help me set up a job application project using this guide: https://job-app-helper-iota.vercel.app/job-guide?v=4
 ```
 
 Projects are on the free plans of Claude (up to 5 projects), ChatGPT (5 files per project) and Gemini, which calls them notebooks (50 sources each). Checked December 19, 2026.
