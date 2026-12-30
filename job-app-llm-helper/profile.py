@@ -74,6 +74,19 @@ ANTI_PATTERNS = [
     "thank you for considering my application",
     "the opportunity to contribute",
     "why this matters",
+    # 2026-12 additions: claims about what others miss, stock emphasis, stock setups
+    "nobody talks about",
+    "nobody tells you",
+    "nobody noticed",
+    "without anyone noticing",
+    "most people miss",
+    "genuinely",
+    "quietly",
+    "a real difference",
+    "the result is a",
+    "the bottom line",
+    "the good news is",
+    "looking ahead",
 ]
 
 _MIN_BACKGROUND_CHARS = 40

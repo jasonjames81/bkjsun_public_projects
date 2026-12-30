@@ -118,15 +118,16 @@ Check every draft for these before the user sees it. They make writing sound lik
 - **Contrasts set up to be knocked down:** "not just X, but Y", "it's not X, it's Y", "not simply X", "X rather than Y", "more than a job, it's". State the point directly.
 - **Groups of three for effect:** "rigor, empathy, and vision". Make one point.
 - **Dashes:** at most one per paragraph.
-- **Announcing importance:** "this matters", "why X matters", "the key point is". Just make the point.
+- **Announcing importance:** "this matters", "why X matters", "the result is", "the bottom line". Just make the point.
+- **Claims about what others miss:** "nobody talks about", "nobody noticed", "most people overlook". Say what they saw or did.
 - **Stand-ins for "is":** "serves as".
 - **Trailing -ing phrases:** "driving impact". Cut them or say what happened.
 - **Paragraphs that end on a moral or summary.** Stop at the last concrete fact.
 - **Stock openers and closers:** "I am writing to express my interest", "thank you for considering my application", "the opportunity to contribute". Be specific to them and the job.
 - **Stock feelings:** "excited", "thrilled", "passionate", "I believe", "I am confident".
-- **Filler:** leverage, utilize, spearheaded, dynamic, dependable, results-driven, detail-oriented, team player, proven track record, wealth of experience, seamless, robust, delve, testament, underscore, pivotal, streamline, elevate, furthermore, conversely, unmatched, "bridge the gap", "heavy lifting", "fast-paced".
+- **Filler:** leverage, utilize, spearheaded, dynamic, dependable, genuinely, quietly, results-driven, detail-oriented, proven track record, seamless, robust, delve, testament, pivotal, streamline, elevate, furthermore, "heavy lifting", "fast-paced".
 - **Even rhythm:** sentences all about the same length. Mix short and long.
-- **Sentences that fit anyone's letter,** including general opinions about work. Cut them.
+- **Sentences that fit anyone's letter.** Cut them.
 
 If one of these is how the user really writes, their samples win.
 
@@ -162,4 +163,4 @@ Give this text to paste, exactly, in a copy box:
 
 Then tell them: "For each job, start a new chat inside the project and paste the posting. When your profile changes, replace the file."
 
-END OF GUIDE (version 2026-12-19.4)
+END OF GUIDE (version 2026-12-30)

@@ -58,7 +58,11 @@ def _hard_constraints(name: str) -> str:
    now a strong AI tell. Do not flag importance ("this matters because", "why this
    matters", "the key point is", "here's the thing", "what stands out is"); make the
    point and let it stand. Do not use elevating contrast ("is more than a job, it's",
-   "isn't just a spreadsheet, it's", "goes beyond X to Y"); say what the thing is, once."""
+   "isn't just a spreadsheet, it's", "goes beyond X to Y"); say what the thing is, once.
+   Do not claim what other people miss ("the part nobody talks about", "nobody noticed", "most people overlook", "without anyone
+   asking"); say what the applicant saw or did. Do not use stock emphasis ("genuinely",
+   "quietly", "a real difference") or setup phrases ("the result is", "the bottom line",
+   "the good news is", "looking ahead")."""
 
 
 def _load_provider_config() -> ProviderConfig:
@@ -583,6 +587,8 @@ structure, and every supported factual claim:
 8. Importance-flagging — "this matters", "why this matters", "the key point is", "here's the thing", "what stands out". Cut the flag; keep the sentence that makes the point.
 9. Elevating contrast — "is more than a X, it's Y", "isn't just a X, it's", "goes beyond X to Y". State what the thing is, once, without the lift.
 10. Even rhythm — sentences all about the same length. Mix short and long.
+11. Claims about what others miss — "the part nobody talks about", "nobody noticed", "most people overlook", "without anyone asking". Say what the applicant saw or did instead. Keep a plain, factual "nobody" that the applicant's own notes support.
+12. Stock emphasis and setups — "genuinely", "quietly", "a real difference", "the result is", "the bottom line", "the good news is", "looking ahead". Cut them and state the fact.
 
 Constraints:
 - Do not invent new facts, numbers, organizations, or stories. Every concrete claim must already be in the draft.

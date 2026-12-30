@@ -128,7 +128,7 @@ def test_letter_is_checked_before_the_user_sees_it(guide):
 
 @pytest.mark.parametrize(
     "tell",
-    ["not simply X", "more than a job", "why X matters", "dependable", "heavy lifting", "Even rhythm"],
+    ["not simply X", "more than a job", "why X matters", "dependable", "heavy lifting", "Even rhythm", "nobody talks about", "genuinely"],
 )
 def test_newest_ai_tells_are_listed(guide, tell):
     assert tell in guide.split("## Wording rules")[1]

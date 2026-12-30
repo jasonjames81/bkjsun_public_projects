@@ -434,7 +434,14 @@ def test_letter_prompt_does_not_invite_new_details(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "tell", ["not simply X", "thank you for considering my application", "all about the same length"]
+    "tell",
+    [
+        "not simply X",
+        "thank you for considering my application",
+        "all about the same length",
+        "nobody talks about",
+        "genuinely",
+    ]
 )
 def test_both_letter_passes_name_the_newest_tells(monkeypatch, tell):
     for prompt in _capture_letter_prompts(monkeypatch):
