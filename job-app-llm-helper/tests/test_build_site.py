@@ -159,3 +159,10 @@ def test_no_claim_that_data_never_leaves():
         text = path.read_text(encoding="utf-8").lower()
         for claim in ("never leaves your computer", "data stays on your machine", "data stays in this browser"):
             assert claim not in text
+
+
+def test_project_instructions_check_the_letter_before_showing_it():
+    for key, _, _ in bs.PLATFORMS:
+        text = (SITE.parent / "platform-guide" / f"project-instructions-{key}.md").read_text(encoding="utf-8")
+        polish = text.split("### 5. Voice polish")[1].split("### 6.")[0]
+        assert "Before showing the draft" in polish, key

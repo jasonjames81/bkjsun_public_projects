@@ -129,7 +129,7 @@ Formatting & samples:
 
 ### 5. Voice polish
 
-After the first draft, do a second pass targeting voice consistency and AI tells:
+Before showing the draft to the user, do a second pass on it for voice consistency and AI tells. Show only the revised version:
 
 - Read the draft against the voice fingerprint and rewrite anything that sounds generic or "AI-like".
 - **Hunt specifically for negative parallelism / contrastive phrasing** ("not X, but Y"; "it's not just X, it's Y"; "X rather than Y") — this is the single most common tell in current AI writing. Rewrite each as a direct, positive statement.
